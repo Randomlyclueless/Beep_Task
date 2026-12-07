@@ -9,11 +9,14 @@ def load(path="data/jobs.json"):
         return json.load(f)
 
 def normalize_city(city):
-    c = city.strip().lower()
+    c = (city or "").strip().lower()
     return CITY_ALIASES.get(c, c.title())
 
 def min_years(experience):
-    """Smallest number of years a post accepts."""
+    """Smallest number of years a post accepts. 'Fresher'/'Internship' = 0."""
+    if not experience:
+        return None
+
     e = experience.lower()
 
     if "fresher" in e or "intern" in e:
@@ -25,18 +28,18 @@ def min_years(experience):
 
 def is_fresher(job):
     """A post is for freshers if it accepts 0 or 1 years."""
-    y = min_years(job["experience"])
+    y = min_years(job.get("experience", ""))
     return y is not None and y <= 1
 
 def dedupe(jobs):
-    """Remove duplicate posts using company, title and city."""
+    """Remove duplicate posts using company, title and city (case-insensitive)."""
     seen, out = set(), []
 
     for j in jobs:
         k = (
-            j["company"].strip().lower(),
-            j["title"].strip().lower(),
-            j["city"].strip().lower()
+            j.get("company", "").strip().lower(),
+            j.get("title", "").strip().lower(),
+            j.get("city", "").strip().lower(),
         )
 
         if k not in seen:
@@ -56,44 +59,25 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
     By default, return only fresher-friendly jobs.
     Results are sorted by newest posting date first.
     """
-
-    # Step 1: Remove duplicate jobs
     results = dedupe(jobs)
 
-    # Step 2: Keep only fresher-friendly jobs if requested
     if fresher_only:
-        results = [
-            job for job in results
-            if is_fresher(job)
-        ]
+        results = [job for job in results if is_fresher(job)]
 
-    # Step 3: Filter by city
-    if city:
+    if city and city.strip():
         requested_city = normalize_city(city)
-
         results = [
             job for job in results
-            if normalize_city(job["city"]) == requested_city
+            if normalize_city(job.get("city", "")) == requested_city
         ]
 
-    # Step 4: Filter by job title
-    if role_contains:
+    if role_contains and role_contains.strip():
         keyword = role_contains.strip().lower()
-
         results = [
             job for job in results
-            if keyword in job["title"].lower()
+            if keyword in job.get("title", "").lower()
         ]
 
-    # Step 5: Sort newest jobs first
-    results = sorted(
-        results,
-        key=lambda job: job["posted_on"],
-        reverse=True
-    )
+    results = sorted(results, key=lambda job: job.get("posted_on", ""), reverse=True)
 
-    # Step 6: Return jobs with normalized city names
-    return [
-        dict(job, city=normalize_city(job["city"]))
-        for job in results
-    ]
+    return [dict(job, city=normalize_city(job.get("city", ""))) for job in results]
