@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFeed | Fresher Job Search</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h2>JobFeed<span>.</span></h2>
+        <p>Find your first opportunity</p>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+            <h1>Find jobs that<br><span>move you forward.</span></h1>
+            <p>Explore fresher-friendly opportunities across India.</p>
+        </section>
+
+        <section class="search-panel">
+            <h2>Search opportunities</h2>
+
+            <form id="search-form">
+                <input
+                    type="text"
+                    id="role"
+                    placeholder="Search job role, e.g. analyst"
+                >
+
+                <select id="city">
+                    <option value="">All cities</option>
+                </select>
+
+                <button type="submit">Search jobs</button>
+            </form>
+
+            <label class="toggle">
+                <input type="checkbox" id="fresher-only" checked>
+                Fresher-friendly jobs only
+            </label>
+        </section>
+
+        <section class="results">
+            <div class="results-heading">
+                <h2>Available opportunities</h2>
+                <span id="job-count">Loading...</span>
+            </div>
+
+            <div id="job-list" class="job-list"></div>
+            <p id="message"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>JobFeed — Helping freshers find their next step.</p>
+    </footer>
+</body>
+</html>
