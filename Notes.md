@@ -3,8 +3,12 @@
 
 [Click here to view Job Feed](https://beep-task-4d9g.onrender.com)
 
-## Prompts Used
 
+## Application Diagram
+
+![Job Feed Architecture](./diagram.png)
+
+## Prompts Used
 **1.**
 
 consider the given files and explain me all aspects of this repository , what does the code do , how does it function, what does the json dataset file have and also read the issue.md file and tell me what are issues concerned witht the repo and based on the analysis of code and the goal we want to achieve , i have attached the output of test cases and where they have failed , Tell me where is code broken and how we can fix it
